@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TalentPilot AI</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">TP</span>
+        <div>
+          <strong>TalentPilot AI</strong>
+          <small>Candidate screening cockpit</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#intake">Intake</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#automation">Automation</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="topbar">
+        <div>
+          <h1>AI Recruitment Workflow</h1>
+          <p>Upload candidates, screen against a JD, analyze GitHub, process tests, and schedule interviews.</p>
+        </div>
+        <button id="refreshBtn" class="icon-btn" title="Refresh dashboard">Refresh</button>
+      </section>
+
+      <section class="metrics" id="metrics">
+        <div><span id="mTotal">0</span><small>Total</small></div>
+        <div><span id="mScreened">0</span><small>Screened</small></div>
+        <div><span id="mTests">0</span><small>Tests</small></div>
+        <div><span id="mInterviews">0</span><small>Interviews</small></div>
+      </section>
+
+      <section class="grid" id="intake">
+        <form class="panel" id="candidateForm">
+          <h2>1. Candidate Dataset</h2>
+          <p class="muted">Upload the assignment XLSX directly or any CSV with similar fields.</p>
+          <input type="file" name="file" accept=".csv,.xlsx" required />
+          <button type="submit">Upload Candidates</button>
+        </form>
+
+        <form class="panel" id="screenForm">
+          <h2>2. Job Description</h2>
+          <textarea id="jobDescription" placeholder="Paste the target role JD here..." required>Founding AI Engineer with strong Python, machine learning, LLM/RAG systems, product engineering, GitHub project depth, and ability to build scalable AI workflows.</textarea>
+          <button type="submit">Run AI Screening</button>
+        </form>
+      </section>
+
+      <section class="panel wide" id="ranking">
+        <div class="section-title">
+          <div>
+            <h2>Ranked Candidates</h2>
+          <p class="muted">Scores prioritize JD-relevant resume, projects, and GitHub evidence, then tests, then GPA.</p>
+          </div>
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="screened">Screened</option>
+            <option value="test_sent">Test sent</option>
+            <option value="interview_shortlisted">Interview shortlisted</option>
+            <option value="interview_scheduled">Interview scheduled</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>AI Score</th>
+                <th>GitHub</th>
+                <th>Test</th>
+                <th>Status</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="candidateRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid" id="automation">
+        <form class="panel" id="emailForm">
+          <h2>3. Send Test Links</h2>
+          <p class="muted">Uses SMTP credentials when configured. Without credentials it still advances the demo pipeline.</p>
+          <input id="testLink" placeholder="https://your-test-platform.com/test" value="https://example.com/founding-ai-engineer-test" />
+          <input id="threshold" type="number" value="68" min="0" max="100" />
+          <button type="submit">Send To Shortlist</button>
+        </form>
+
+        <form class="panel" id="testForm">
+          <h2>4. Test Results</h2>
+          <p class="muted">Upload CSV/XLSX with email, logical aptitude, and coding test score.</p>
+          <input type="file" name="file" accept=".csv,.xlsx" required />
+          <button type="submit">Upload Results</button>
+        </form>
+
+        <form class="panel" id="scheduleForm">
+          <h2>5. Schedule Interviews</h2>
+          <p class="muted">Creates real Calendar events when GOOGLE_ACCESS_TOKEN is set; otherwise creates demo Meet links.</p>
+          <input id="maxCount" type="number" value="5" min="1" max="20" />
+          <button type="submit">Schedule Interviews</button>
+        </form>
+      </section>
+
+      <section class="panel wide" id="architecture">
+        <h2>System Design Snapshot</h2>
+        <div class="flow">
+          <span>Dataset</span><b></b><span>Resume + GitHub Evidence</span><b></b><span>RAG-style Retrieval</span><b></b><span>Explainable Scoring</span><b></b><span>Tests</span><b></b><span>Calendar</span>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <div class="dialog-head">
+        <h2 id="detailName">Candidate</h2>
+        <button id="closeDialog" title="Close">Close</button>
+      </div>
+      <div id="detailBody"></div>
+    </dialog>
+
+    <div id="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
